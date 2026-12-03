@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+:root {
+  --bg-color: #000000;
+  --card-color: #1f1f1f;
+  --primary-text: #ffffff;
+  --secondary-text: #b3b3b3;
+  --card-hover: #2b2b2b;
+  --btn-hover: #f1eeee;
+}
+
+body {
+  color: var(--primary-text);
+  background-color: var(--bg-color);
+  min-height: 100dvh;
+}
+
+.display-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  height: clamp(56px, 8dvh, 72px);
+}
+
+.sidebar-header {
+  gap: 10px;
+}
+
+.logo {
+  height: clamp(19px, 3dvh, 5px); /* Height badhayein */
+  width: auto;                    /* Width apne aap ratio ke hisaab se adjust hogi */
+}
+
+.item {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: var(--card-color);
+}
+
+#toggle-btn {
+  display: none;
+  background-color: var(--card-color);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 8px;
+  width: 38px;
+  height: 35px;
+  font-size: 20px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  width: clamp(200px, 40vw, 600px);
+  height: clamp(38px, 5.5dvh, 46px);
+  background-color: var(--card-color);
+  border-radius: 20px;
+}
+
+.box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--primary-text);
+  font-size: 11px;
+}
+
+.box p {
+  color: var(--secondary-text);
+  font-size: 20px;
+}
+
+.right-items {
+  gap: 18px;
+}
+
+.nav-main-txt {
+  list-style: none;
+  color: var(--secondary-text);
+  gap: 18px;
+}
+
+.nav-main-txt li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-main-txt li:hover {
+  color: var(--primary-text);
+}
+
+.btn {
+  height: clamp(36px, 5dvh, 42px);
+  padding: 0 20px;
+  border-radius: 20px;
+  border: none;
+  background-color: var(--primary-text);
+  color: var(--bg-color);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background-color: var(--btn-hover);
+}
+
+@media (max-width: 900px) {
+  #toggle-btn {
+    display: inline-flex;
+  }
+
+  .box {
+    flex: 1;
+    width: auto;
+  }
+
+  .box p,
+  .box img[alt="Cart"] {
+    display: none;
+  }
+
+  .right-items {
+    position: fixed;
+    top: clamp(56px, 8dvh, 72px);
+    left: 0;
+    width: min(270px, 78vw);
+    height: calc(100dvh - clamp(56px, 8dvh, 72px));
+    background-color: var(--card-color);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 24px 20px;
+    gap: 20px;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .right-items.active {
+    transform: translateX(0);
+  }
+
+  .nav-main-txt {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 16px;
+    font-size: 16px;
+  }
+
+  .nav-main-txt .right {
+    display: none;
+  }
+
+  .btn {
+    width: 100%;
+    margin-left: 0;
+  }
+}
