@@ -84,7 +84,7 @@ body {
   border: none;
   outline: none;
   color: var(--primary-text);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .box p {
